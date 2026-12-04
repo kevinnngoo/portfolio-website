@@ -870,3 +870,11 @@ svg {
   gap: var(--space-3);
   padding-block: var(--space-6);
 }
+
+/* Narrowest phones (320–360px): keep all five links visible */
+@media (max-width: 23rem) {
+  .site-nav__links a {
+    padding-inline: 0.3rem;
+    font-size: 0.75rem;
+  }
+}
