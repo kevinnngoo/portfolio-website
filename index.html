@@ -1,226 +1,339 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kevin Ngo's Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <style>
-    html {
-      height: 100%;
-      width: 100%;
-    }
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kevin Ngo · Software Engineer</title>
+  <meta name="description" content="Kevin Ngo is a Computer Science graduate (Springfield College, Magna Cum Laude) pursuing a career in full-stack software engineering. Projects, experience, and skills.">
+  <meta name="author" content="Kevin Ngo">
+  <meta name="theme-color" content="#101312">
 
-    body {
-      font-family: 'Montserrat', sans-serif;
-      background-color: #2b2b2b;
-      color: white;
-      margin: 0;
-      padding: 0;
-      text-align: center;
-    }
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kevin Ngo · Software Engineer">
+  <meta property="og:description" content="Computer Science graduate pursuing a career in full-stack software engineering.">
 
-    header {
-      background-color: white;
-      padding: 10px;
-      text-align: center;
-    }
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 
-    header button {
-      background-color: white;
-      color: black;
-      border: none;
-      padding: 10px 20px;
-      font-size: 1em;
-      cursor: pointer;
-      margin: 0 10px;
-    }
-
-    header button:hover {
-      background-color: #f0f0f0;
-    }
-
-    h1, h2, h3 {
-      color: white;
-    }
-
-    h1 {
-      font-size: 2.5em;
-      margin-top: 20px;
-    }
-
-    h2 {
-      font-size: 2em;
-      margin-top: 40px;
-    }
-
-    h3 {
-      font-size: 1.75em;
-      margin-top: 40px;
-    }
-
-    p {
-      font-size: 1.2em;
-      max-width: 600px;
-      margin: 20px auto;
-      line-height: 1.8;
-    }
-
-    img {
-      display: block;
-      margin: 0 auto 20px auto;
-      width: 200px; /* Fixed width */
-      height: 200px; /* Fixed height */
-      object-fit: cover; /* Ensures the image fits within the specified dimensions without distortion */
-      border-radius: 8px;
-    }
-
-    .box {
-      background-color: #353935;
-      padding: 20px;
-      margin: 20px auto;
-      max-width: 800px;
-      border-radius: 8px;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    }
-
-    .contact-buttons {
-      margin-top: 50px;
-    }
-
-    .contact-buttons button {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      font-size: 1.2em;
-      margin: 10px;
-      background-color: gray;
-      color: white;
-      border: none;
-      cursor: pointer;
-    }
-
-    .contact-buttons button:hover {
-      background-color: #0056b3;
-    }
-
-    /* Updated styles for the email section */
-    .email-section {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      margin: 50px 0;
-      text-align: center;
-    }
-
-    .email-section p {
-      font-size: 1.5em;
-      color: #ffffff;
-      margin: 10px;
-    }
-
-    .email-section a {
-      color: #ffa500; /* Bright orange color for the email link */
-      text-decoration: none;
-      font-weight: bold;
-      text-align: center;
-    }
-
-    .email-section a:hover {
-      color: #ffcc00; /* Slightly lighter shade on hover */
-    }
-
-    /* Styles for project links */
-    .project-link {
-      color: #ffa500; /* Bright orange for visibility */
-      text-decoration: none;
-    }
-
-    .project-link:hover {
-      color: #ffcc00; /* Slightly lighter orange on hover */
-    }
-  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Kevin Ngo",
+    "jobTitle": "Software Engineer",
+    "alumniOf": "Springfield College",
+    "sameAs": [
+      "https://github.com/kevinnngoo",
+      "https://www.linkedin.com/in/kevin-ngo-51598526b/"
+    ]
+  }
+  </script>
 </head>
 
 <body>
-  <header>
-    <button onclick="document.getElementById('about').scrollIntoView()">About</button>
-    <button onclick="document.getElementById('education').scrollIntoView()">Education</button>
-    <button onclick="document.getElementById('experience').scrollIntoView()">Experience</button>
-    <button onclick="document.getElementById('projects').scrollIntoView()">Projects</button>
-    <button onclick="document.getElementById('skills').scrollIntoView()">Skills</button>
-    <button onclick="document.getElementById('contact').scrollIntoView()">Contact</button>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Inline icon sprite: replaces the full Font Awesome stylesheet -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/>
+    </symbol>
+    <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/>
+    </symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 17 17 7M8 7h9v9"/>
+    </symbol>
+  </svg>
+
+  <header class="site-nav">
+    <nav class="container site-nav__inner" aria-label="Primary">
+      <a class="site-nav__brand" href="#top">
+        <span class="monogram" aria-hidden="true">KN</span>
+        <span class="site-nav__brand-name">Kevin Ngo</span>
+      </a>
+      <ul class="site-nav__links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <h1 id="about">ABOUT ME</h1>
-  <div class="box">
-    <img src="C:/Users/kevin/Downloads/IMG_9390.jpg" alt="Kevin Ngo" class="profile-img">
-    <p>My name is Kevin Ngo, and I am a passionate and dedicated Computer Science graduate from Springfield College. I am eager to pursue a career in Software Engineering, with a strong interest in Full Stack Development.</p>
-  </div>
+  <main id="main">
+    <!-- Hero ---------------------------------------------------------- -->
+    <section class="hero" id="top" aria-labelledby="hero-name">
+      <div class="container hero__grid">
+        <div>
+          <p class="meta hero__status">Seeking software engineering roles</p>
+          <h1 class="hero__name" id="hero-name">Kevin Ngo</h1>
+          <p class="hero__role">Software engineer focused on full-stack development.</p>
+          <p class="hero__lede">
+            I’m a Computer Science graduate from Springfield College, passionate about building
+            software end to end and eager to grow as a full-stack engineer.
+          </p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="mailto:kevinngo2002@gmail.com">
+              <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+              Get in touch
+            </a>
+            <a class="button" href="https://github.com/kevinnngoo" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+              GitHub
+            </a>
+            <a class="button" href="https://www.linkedin.com/in/kevin-ngo-51598526b/" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
 
-  <h2 id="education">EDUCATION</h2>
-  <div class="box">
-    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTP15oFyWxmjPuQWM6oBJpXS6HqtqKqeIydeQ&s" alt="Springfield College" class="education-img">
-    <p><strong>Springfield College</strong><br>Bachelor of Science in Computer and Information Sciences, Minor in Business Management<br>Sep. 2021 - May 2024<br>3.78 / 4.00 GPA, Magna Cum Laude</p>
-  </div>
+        <dl class="facts" aria-label="At a glance">
+          <div class="facts__row">
+            <dt class="meta">Degree</dt>
+            <dd>B.S. Computer &amp; Information Sciences</dd>
+          </div>
+          <div class="facts__row">
+            <dt class="meta">School</dt>
+            <dd>Springfield College, 2024</dd>
+          </div>
+          <div class="facts__row">
+            <dt class="meta">Honors</dt>
+            <dd>3.78 GPA · Magna Cum Laude</dd>
+          </div>
+          <div class="facts__row">
+            <dt class="meta">Focus</dt>
+            <dd>Full-stack development</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
 
-  <h3 id="experience">EXPERIENCE</h3>
-  <div class="box">
-    <img src="https://s3-media0.fl.yelpcdn.com/bphoto/G1nZ6evXaWRO6uTpZZEEeQ/348s.jpg" alt="Caring Pharmacy" class="experience-img">
-    <p><strong>Caring Pharmacy</strong><br><i>Pharmacy Technician Trainee</i><br>Oct. 2023 - Current</p>
-    <p>Collaborated directly with pharmacists to ensure precise and prompt dispensing of medications, showcasing attention to detail and commitment to safety procedures. Utilized communication skills to engage with clients, address inquiries, and provide assistance in a professional and friendly manner. Maintained the organization of inventory to ensure the timely restocking of medications and contributed to a smooth workflow.</p>
-  </div>
+    <!-- Projects ------------------------------------------------------ -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container section__grid">
+        <div class="section__label">
+          <span class="section__index">01</span>
+          <h2 class="section__title" id="projects-title">Projects</h2>
+        </div>
 
-  <div class="box">
-    <img src="https://cdn.worldvectorlogo.com/logos/cvs-pharmacy-1.svg" alt="CVS Pharmacy" class="experience-img">
-    <p><strong>CVS</strong><br><i>Retail Store Associate</i><br>Mar. 2022 - Dec. 2022</p>
-    <p>Operated a POS system cash register while maintaining a well-organized and visually appealing sales floor. Collaborated with team members to implement store promotions and maintain optimal inventory levels. Advertised and promoted store membership program while delivering exceptional customer service, leading to a significant increase in customer sign-ups.</p>
-  </div>
+        <ol class="project-list">
+          <li class="project">
+            <span class="meta project__number">01</span>
+            <div>
+              <div class="project__header">
+                <h3 class="project__title">Real-time Currency Converter</h3>
+                <span class="tag">C++</span>
+              </div>
+              <p class="project__body">
+                A console currency converter that fetches the latest exchange rates from an online
+                API for accurate conversion. The interface lets users enter currencies and amounts
+                quickly and returns results immediately.
+              </p>
+            </div>
+            <a class="arrow-link project__link" href="https://github.com/kevinnngoo/currency-converter" rel="noopener">
+              Source<span class="visually-hidden"> code for Real-time Currency Converter on GitHub</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </li>
 
-  <h3 id="projects">PROJECTS</h3>
-  <div class="box">
-    <p><strong>Real-time Currency Converter</strong><br><i>C++</i><br>Developed a real-time currency converter that fetches the latest exchange rates from an online API to provide accurate currency conversion. Designed a user-friendly console interface allowing seamless input of currencies and amounts, delivering immediate conversion results to enhance user experience.<br><a class="project-link" href="https://github.com/kevinnngoo/currency-converter.git" target="_blank">GitHub Repository</a></p>
+          <li class="project">
+            <span class="meta project__number">02</span>
+            <div>
+              <div class="project__header">
+                <h3 class="project__title">Snake</h3>
+                <span class="tag">Python</span>
+              </div>
+              <p class="project__body">
+                A Snake game built with object-oriented Python, featuring dynamic score tracking
+                and a game pace that adapts as play progresses.
+              </p>
+            </div>
+            <a class="arrow-link project__link" href="https://github.com/kevinnngoo/Python-Snake-Game" rel="noopener">
+              Source<span class="visually-hidden"> code for Snake on GitHub</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </li>
 
-    <p><strong>Snake</strong><br><i>Python</i><br>Developed a Snake game utilizing Python and integrated advanced object-oriented programming for optimal functionality. Engineered dynamic score monitoring and adaptive game pace modulation to enhance user interaction and refine gameplay.<br><a class="project-link" href="https://github.com/kevinnngoo/Python-Snake-Game.git" target="_blank">GitHub Repository</a></p>
+          <li class="project">
+            <span class="meta project__number">03</span>
+            <div>
+              <div class="project__header">
+                <h3 class="project__title">United States Guessing Game</h3>
+                <span class="tag">Python</span>
+                <span class="tag">Turtle</span>
+              </div>
+              <p class="project__body">
+                An interactive U.S. states guessing game using Turtle graphics, with real-time
+                feedback and each correctly guessed state placed on the map.
+              </p>
+            </div>
+            <a class="arrow-link project__link" href="https://github.com/kevinnngoo/python-us-states-game" rel="noopener">
+              Source<span class="visually-hidden"> code for United States Guessing Game on GitHub</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-    <p><strong>United States Guessing Game</strong><br><i>Python</i><br>Developed an interactive U.S. states guessing game using Python and Turtle graphics, enhancing user engagement with real-time feedback and visual state placement.<br><a class="project-link" href="https://github.com/kevinnngoo/python-us-states-game.git" target="_blank">GitHub Repository</a></p>
-  </div>
+    <!-- Experience ---------------------------------------------------- -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="container section__grid">
+        <div class="section__label">
+          <span class="section__index">02</span>
+          <h2 class="section__title" id="experience-title">Experience</h2>
+        </div>
 
-  <h3 id="skills">SKILLS</h3>
-  <div class="box">
-    <p><strong>Languages:</strong> Python, JavaScript, C++, Java, SQL, Unix/Linux, Visual Basic, HTML, CSS, React.js</p>
-    <p><strong>Tools:</strong> Git</p>
-    <p><strong>Operating Systems:</strong> Windows, macOS</p>
-    <p><strong>Relevant Coursework:</strong> Data Structures using C++, Python Programming, Database Development and Management, Fundamentals of Operating Systems, Object-Oriented Programming with Java, Computer Systems Seminar</p>
-  </div>
+        <ol class="timeline">
+          <li>
+            <p class="meta timeline__dates">Oct 2023 — Present</p>
+            <div>
+              <h3 class="timeline__role">Pharmacy Technician Trainee</h3>
+              <p class="timeline__org">Caring Pharmacy</p>
+              <ul class="timeline__points">
+                <li>Worked directly with pharmacists to dispense medications accurately and promptly, following strict safety procedures.</li>
+                <li>Answered client questions and provided assistance in a professional, friendly manner.</li>
+                <li>Kept inventory organized so medications were restocked on time and the workflow ran smoothly.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <p class="meta timeline__dates">Mar 2022 — Dec 2022</p>
+            <div>
+              <h3 class="timeline__role">Retail Store Associate</h3>
+              <p class="timeline__org">CVS</p>
+              <ul class="timeline__points">
+                <li>Operated a POS system while keeping the sales floor organized and well presented.</li>
+                <li>Worked with the team to run store promotions and maintain inventory levels.</li>
+                <li>Promoted the store membership program, contributing to a significant increase in sign-ups.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-  <!-- Updated Email Section -->
-  <div class="email-section">
-    <p>Feel free to reach out to me at:</p>
-    <p><a href="mailto:kevinngo2002@gmail.com">kevinngo2002@gmail.com</a></p>
-  </div>
+    <!-- Education ----------------------------------------------------- -->
+    <section class="section" id="education" aria-labelledby="education-title">
+      <div class="container section__grid">
+        <div class="section__label">
+          <span class="section__index">03</span>
+          <h2 class="section__title" id="education-title">Education</h2>
+        </div>
 
-  <!-- Contact Section -->
-  <div class="contact-section">
-    <h3 id="contact">CONTACT ME</h3>
-    <div class="contact-buttons">
-      <button onclick="window.location.href='mailto:kevinngo2002@gmail.com'"><i class="fas fa-envelope"></i></button>
-      <button onclick="window.location.href='https://www.linkedin.com/in/kevin-ngo-51598526b/'"><i class="fab fa-linkedin"></i></button>
-      <button onclick="window.location.href='https://github.com/kevinnngoo'"><i class="fab fa-github"></i></button>
+        <article class="education">
+          <div>
+            <h3 class="education__school">Springfield College</h3>
+            <p class="education__degree">
+              Bachelor of Science in Computer and Information Sciences<br>
+              Minor in Business Management
+            </p>
+          </div>
+          <p class="meta">Sep 2021 — May 2024</p>
+          <p class="education__honors">
+            <span><strong>3.78</strong> / 4.00 GPA</span>
+            <span><strong>Magna Cum Laude</strong></span>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills -------------------------------------------------------- -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container section__grid">
+        <div class="section__label">
+          <span class="section__index">04</span>
+          <h2 class="section__title" id="skills-title">Skills</h2>
+        </div>
+
+        <dl class="skills">
+          <div class="skills__group">
+            <dt>Languages</dt>
+            <dd>
+              <ul class="skills__items">
+                <li class="tag">Python</li>
+                <li class="tag">Java</li>
+                <li class="tag">JavaScript</li>
+                <li class="tag">C++</li>
+                <li class="tag">SQL</li>
+                <li class="tag">Visual Basic</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="skills__group">
+            <dt>Web</dt>
+            <dd>
+              <ul class="skills__items">
+                <li class="tag">React</li>
+                <li class="tag">HTML</li>
+                <li class="tag">CSS</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="skills__group">
+            <dt>Tools &amp; platforms</dt>
+            <dd>
+              <ul class="skills__items">
+                <li class="tag">Git</li>
+                <li class="tag">Unix/Linux</li>
+                <li class="tag">macOS</li>
+                <li class="tag">Windows</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="skills__group">
+            <dt>Coursework</dt>
+            <dd class="skills__prose">
+              Data Structures (C++) · Python Programming · Database Development and Management ·
+              Fundamentals of Operating Systems · Object-Oriented Programming with Java ·
+              Computer Systems Seminar
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Contact ------------------------------------------------------- -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container section__grid">
+        <div class="section__label">
+          <span class="section__index">05</span>
+          <h2 class="section__title" id="contact-title">Contact</h2>
+        </div>
+
+        <div>
+          <p class="contact__lead">
+            I’m looking for software engineering opportunities. The best way to reach me is by email.
+          </p>
+          <a class="contact__email" href="mailto:kevinngo2002@gmail.com">kevinngo2002@gmail.com</a>
+          <div class="contact__links">
+            <a class="button" href="https://github.com/kevinnngoo" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+              GitHub
+            </a>
+            <a class="button" href="https://www.linkedin.com/in/kevin-ngo-51598526b/" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="meta">© <span data-year>2026</span> Kevin Ngo</p>
+      <p class="meta">Built with HTML &amp; CSS</p>
     </div>
-  </div>
-  <div class="copyright-section">
-    <p>Copyright © Kevin Ngo 2024</p>
-  </div>
-
+  </footer>
 </body>
-
 </html>
