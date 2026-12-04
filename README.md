@@ -18,6 +18,7 @@ system fallback font is used.
 - `script.js`: footer year and active-section highlighting in the nav
 - `assets/fonts/`: self-hosted Inter and JetBrains Mono (SIL Open Font License)
 - `assets/favicon.svg`
+- `assets/kevin-ngo.webp` / `.jpg`: portrait (WebP with JPEG fallback)
 
 ## Design system: Onyx & Forest Green
 

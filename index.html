@@ -11,8 +11,10 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Kevin Ngo · Software Engineer">
   <meta property="og:description" content="Computer Science graduate pursuing a career in full-stack software engineering.">
+  <meta property="og:image" content="assets/kevin-ngo.jpg">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/kevin-ngo.webp" as="image" type="image/webp">
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -22,6 +24,7 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Kevin Ngo",
+    "image": "assets/kevin-ngo.jpg",
     "jobTitle": "Software Engineer",
     "alumniOf": "Springfield College",
     "sameAs": [
@@ -95,6 +98,15 @@
           </div>
         </div>
 
+        <figure class="portrait">
+          <picture>
+            <source srcset="assets/kevin-ngo.webp" type="image/webp">
+            <img src="assets/kevin-ngo.jpg" alt="Kevin Ngo in a dark suit and tie, smiling" width="384" height="480" fetchpriority="high">
+          </picture>
+        </figure>
+      </div>
+
+      <div class="container">
         <dl class="facts" aria-label="At a glance">
           <div class="facts__row">
             <dt class="meta">Degree</dt>
