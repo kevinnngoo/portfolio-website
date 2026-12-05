@@ -428,15 +428,9 @@ svg {
     display: none;
   }
 
-  .site-nav__links {
-    overflow-x: auto;
-    scrollbar-width: none;
-    margin-right: calc(var(--gutter) * -1);
-    padding-right: var(--gutter);
-  }
-
-  .site-nav__links::-webkit-scrollbar {
-    display: none;
+  .site-nav__links a {
+    padding-inline: var(--space-2);
+    white-space: nowrap;
   }
 }
 
@@ -446,17 +440,20 @@ svg {
     display: none;
   }
 
+  /* Links share the full row; no scrolling, no clipping */
   .site-nav__links {
     flex: 1;
+    min-width: 0;
     justify-content: space-between;
-    margin-inline: calc(var(--space-2) * -1);
-    padding-right: 0;
+    gap: 0;
   }
 
   .site-nav__links a {
-    padding-inline: var(--space-2);
-    font-size: 0.8125rem;
-    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.125rem;
+    font-size: clamp(0.75rem, 0.45rem + 1.6vw, 0.875rem);
   }
 }
 
@@ -824,6 +821,11 @@ svg {
 }
 
 /* Contact */
+.contact {
+  container-type: inline-size;
+  min-width: 0;
+}
+
 .contact__lead {
   max-width: 34rem;
   font-size: var(--text-md);
@@ -833,10 +835,11 @@ svg {
 .contact__email {
   display: inline-block;
   margin-top: var(--space-5);
-  font-size: var(--text-xl);
+  /* Scales with the column so the address stays on one line */
+  font-size: min(var(--text-xl), 7.2cqi);
   font-weight: 500;
   letter-spacing: -0.02em;
-  word-break: break-word;
+  white-space: nowrap;
   color: var(--color-text);
   background-image: linear-gradient(var(--color-accent), var(--color-accent));
   background-size: 100% 1px;
@@ -869,14 +872,6 @@ svg {
   justify-content: space-between;
   gap: var(--space-3);
   padding-block: var(--space-6);
-}
-
-/* Narrowest phones (320–360px): keep all five links visible */
-@media (max-width: 23rem) {
-  .site-nav__links a {
-    padding-inline: 0.3rem;
-    font-size: 0.75rem;
-  }
 }
 
 /* Hero intro: two short paragraphs */
