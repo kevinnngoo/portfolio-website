@@ -1,0 +1,6 @@
+# GitHub Pages (Jekyll) build settings: publish only the site itself.
+exclude:
+  - tests/
+  - README.md
+  - vercel.json
+  - .github/

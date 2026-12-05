@@ -33,18 +33,34 @@ if (nav && toggle) {
     nav.classList.toggle("is-open", open);
     toggle.setAttribute("aria-expanded", String(open));
   };
-  toggle.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
-  // Space is handled here rather than left to the browser's built-in button
-  // activation, which can drop the click under rapid input. Like a native
-  // button, it toggles on key release.
+  // Keyboard activation is handled here rather than left to the browser's
+  // built-in button behaviour, which can drop the synthesized click under
+  // rapid input. Like a native button, Enter toggles on press and Space on
+  // release. If a browser still fires its own click for that key, the guard
+  // ignores it, so one key press is always exactly one toggle.
+  let keyToggled = false;
+  const toggleFromKey = () => {
+    setOpen(!nav.classList.contains("is-open"));
+    keyToggled = true;
+    setTimeout(() => {
+      keyToggled = false;
+    });
+  };
+  toggle.addEventListener("click", () => {
+    if (keyToggled) return;
+    setOpen(!nav.classList.contains("is-open"));
+  });
   toggle.addEventListener("keydown", (e) => {
     if (e.key === " ") e.preventDefault();
+    if (e.key === "Enter" && !e.repeat) {
+      e.preventDefault();
+      toggleFromKey();
+    }
   });
   toggle.addEventListener("keyup", (e) => {
-    if (e.key === " ") {
-      e.preventDefault();
-      setOpen(!nav.classList.contains("is-open"));
-    }
+    if (e.key !== " ") return;
+    e.preventDefault();
+    toggleFromKey();
   });
   nav.querySelectorAll(".site-nav__links a").forEach((a) =>
     a.addEventListener("click", () => setOpen(false))
