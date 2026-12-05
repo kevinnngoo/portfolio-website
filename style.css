@@ -234,13 +234,6 @@ svg {
   gap: var(--space-2);
 }
 
-.section__index {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-  letter-spacing: 0.04em;
-}
-
 .section__title {
   font-size: var(--text-md);
   font-weight: 600;
@@ -532,21 +525,6 @@ svg {
   align-items: end;
 }
 
-.hero__status {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin-bottom: var(--space-6);
-}
-
-.hero__status::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--color-accent-quiet);
-}
-
 .hero__name {
   font-size: var(--text-display);
   font-weight: 600;
@@ -577,7 +555,7 @@ svg {
   margin-top: var(--space-7);
 }
 
-/* Portrait: thin frame with a forest-green base rule (echoes the facts strip) */
+/* Portrait: thin frame with a forest-green base rule (echoes the process rule) */
 .portrait {
   position: relative;
   padding: var(--space-2);
@@ -601,31 +579,6 @@ svg {
   object-fit: cover;
 }
 
-/* At-a-glance strip under the hero */
-.facts {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: clamp(3rem, 2rem + 4vw, 5rem);
-  border: var(--border);
-  border-top: 2px solid var(--color-accent-deep);
-  background: var(--color-surface-accent);
-}
-
-.facts__row {
-  display: grid;
-  align-content: start;
-  gap: var(--space-1);
-  padding: var(--space-4) var(--space-5);
-}
-
-.facts__row + .facts__row {
-  border-left: var(--border);
-}
-
-.facts dd {
-  font-size: var(--text-sm);
-  color: var(--color-text);
-}
 
 @media (max-width: 52rem) {
   .hero__grid {
@@ -634,17 +587,8 @@ svg {
     align-items: start;
   }
 
-  .facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 
-  .facts__row:nth-child(3) {
-    border-left: 0;
-  }
 
-  .facts__row:nth-child(n + 3) {
-    border-top: var(--border);
-  }
 }
 
 @media (max-width: 40rem) {
@@ -658,14 +602,7 @@ svg {
     padding: var(--space-1);
   }
 
-  .facts {
-    grid-template-columns: 1fr;
-  }
 
-  .facts__row + .facts__row {
-    border-left: 0;
-    border-top: var(--border);
-  }
 }
 
 /* Projects: numbered editorial rows */
@@ -675,14 +612,10 @@ svg {
 
 .project {
   display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--space-2) var(--space-5);
   padding-block: var(--space-6);
   border-bottom: var(--border);
-}
-
-.project__number {
-  padding-top: 0.3rem;
 }
 
 .project__title {
@@ -716,11 +649,7 @@ svg {
     grid-template-columns: 1fr;
   }
 
-  .project__number {
-    padding-top: 0;
-  }
-
-  .project__link {
+    .project__link {
     padding-top: var(--space-2);
   }
 }
@@ -950,7 +879,9 @@ svg {
 }
 
 .more-exp__title {
-  font-weight: 400;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
 }
 
 .more-exp__list {
@@ -995,9 +926,6 @@ svg {
     padding-top: var(--space-7);
   }
 
-  .hero__status {
-    margin-bottom: var(--space-4);
-  }
 
   .hero__lede {
     margin-top: var(--space-5);
@@ -1008,16 +936,134 @@ svg {
     margin-top: var(--space-6);
   }
 
-  .facts {
-    grid-template-columns: 1fr;
-    margin-top: var(--space-7);
-  }
 
   /* Label beside value: compact rows that stay readable at 320px */
-  .facts__row {
-    grid-template-columns: 5.25rem minmax(0, 1fr);
-    align-items: baseline;
-    gap: var(--space-3);
-    padding: var(--space-3) var(--space-4);
+}
+
+/* Process strip: the one numbered sequence on the page */
+.process {
+  margin-top: clamp(3.5rem, 2rem + 5vw, 6rem);
+}
+
+.process__title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.process__steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: var(--space-4);
+  counter-reset: step;
+  border-top: 2px solid var(--color-accent-deep);
+}
+
+.process__steps li {
+  position: relative;
+  padding: var(--space-5) var(--space-5) var(--space-5) 0;
+  counter-increment: step;
+}
+
+.process__steps li + li {
+  padding-left: var(--space-5);
+  border-left: var(--border);
+}
+
+/* Marker sits on the rule: where each stage begins */
+.process__steps li::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  border: 2px solid var(--color-accent-quiet);
+}
+
+.process__steps li + li::before {
+  left: -5px;
+}
+
+.process__steps h3 {
+  font-size: var(--text-md);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.process__steps h3::before {
+  content: counter(step) ".";
+  margin-right: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--color-accent);
+}
+
+.process__steps p {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 52rem) {
+  .process__steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .process__steps li:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .process__steps li:nth-child(n + 3) {
+    border-top: var(--border);
+  }
+
+  .process__steps li:nth-child(3)::before {
+    left: 0;
+  }
+
+  .process__steps li:nth-child(n + 3)::before {
+    top: -5px;
+  }
+}
+
+@media (max-width: 30rem) {
+  /* Vertical timeline: rule runs down the left edge */
+  .process__steps {
+    grid-template-columns: 1fr;
+    border-top: 0;
+    border-left: 2px solid var(--color-accent-deep);
+  }
+
+  .process__steps li,
+  .process__steps li + li,
+  .process__steps li:nth-child(3) {
+    padding: 0 0 var(--space-5) var(--space-5);
+    border: 0;
+  }
+
+  .process__steps li:last-child {
+    padding-bottom: 0;
+  }
+
+  .process__steps li::before,
+  .process__steps li + li::before,
+  .process__steps li:nth-child(3)::before,
+  .process__steps li:nth-child(n + 3)::before {
+    top: 0.45rem;
+    left: -7px;
+  }
+}
+
+.footer__top {
+  color: var(--color-text-secondary);
+}
+
+.footer__top:hover {
+  color: var(--color-accent);
 }
