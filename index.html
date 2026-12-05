@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kevin Ngo · Software Engineer</title>
-  <meta name="description" content="Kevin Ngo is a Computer Science graduate (Springfield College, Magna Cum Laude) pursuing a career in full-stack software engineering. Projects, experience, and skills.">
+  <title>Kevin Ngo · Programmer/Analyst at MEDITECH</title>
+  <meta name="description" content="Kevin Ngo is a Programmer/Analyst at MEDITECH, investigating application issues and delivering software fixes for hospital clients.">
   <meta name="author" content="Kevin Ngo">
   <meta name="theme-color" content="#101312">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Kevin Ngo · Software Engineer">
-  <meta property="og:description" content="Computer Science graduate pursuing a career in full-stack software engineering.">
+  <meta property="og:title" content="Kevin Ngo · Programmer/Analyst at MEDITECH">
+  <meta property="og:description" content="Programmer/Analyst at MEDITECH, investigating application issues and delivering software fixes for hospital clients.">
   <meta property="og:url" content="https://kevinqngo.com/">
   <meta property="og:image" content="https://kevinqngo.com/assets/kevin-ngo.jpg">
   <meta property="og:image:alt" content="Portrait of Kevin Ngo">
@@ -21,6 +21,7 @@
   <link rel="preload" href="assets/kevin-ngo.webp" as="image" type="image/webp">
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js")</script>
   <script src="script.js" defer></script>
 
   <script type="application/ld+json">
@@ -30,7 +31,8 @@
     "name": "Kevin Ngo",
     "image": "https://kevinqngo.com/assets/kevin-ngo.jpg",
     "url": "https://kevinqngo.com/",
-    "jobTitle": "Software Engineer",
+    "jobTitle": "Programmer/Analyst",
+    "worksFor": { "@type": "Organization", "name": "MEDITECH" },
     "alumniOf": "Springfield College",
     "sameAs": [
       "https://github.com/kevinnngoo",
@@ -65,9 +67,13 @@
         <span class="monogram" aria-hidden="true">KN</span>
         <span class="site-nav__brand-name">Kevin Ngo</span>
       </a>
-      <ul class="site-nav__links">
-        <li><a href="#projects">Projects</a></li>
+      <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-links">
+        Menu
+        <svg class="site-nav__toggle-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5.5h12M2 10.5h12" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+      </button>
+      <ul class="site-nav__links" id="site-nav-links">
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -80,13 +86,18 @@
     <section class="hero" id="top" aria-labelledby="hero-name">
       <div class="container hero__grid">
         <div>
-          <p class="meta hero__status">Seeking software engineering roles</p>
           <h1 class="hero__name" id="hero-name">Kevin Ngo</h1>
-          <p class="hero__role">Software engineer focused on full-stack development.</p>
-          <p class="hero__lede">
-            I’m a Computer Science graduate from Springfield College, passionate about building
-            software end to end and eager to grow as a full-stack engineer.
-          </p>
+          <p class="hero__role">Programmer/Analyst at MEDITECH</p>
+          <div class="hero__lede">
+            <p>
+              I investigate application issues, write customer-specific code changes, and help
+              deliver software fixes for hospital clients.
+            </p>
+            <p>
+              Python is my strongest language. Outside work, I explore web development, automation,
+              and AI through personal projects.
+            </p>
+          </div>
           <div class="hero__actions">
             <a class="button button--primary" href="mailto:kevinngo2002@gmail.com">
               <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
@@ -112,24 +123,75 @@
       </div>
 
       <div class="container">
-        <dl class="facts" aria-label="At a glance">
-          <div class="facts__row">
-            <dt class="meta">Degree</dt>
-            <dd>B.S. Computer &amp; Information Sciences</dd>
+        <div class="process" aria-labelledby="process-title">
+          <h2 class="process__title" id="process-title">How I ship a fix at MEDITECH</h2>
+          <ol class="process__steps">
+            <li>
+              <h3>Investigate</h3>
+              <p>Trace application issues through error reports and debugging.</p>
+            </li>
+            <li>
+              <h3>Change</h3>
+              <p>Correct program logic using <span class="nowrap">M-AT</span>.</p>
+            </li>
+            <li>
+              <h3>Review</h3>
+              <p>Move fixes through peer review and customer testing.</p>
+            </li>
+            <li>
+              <h3>Release</h3>
+              <p>Coordinate staged delivery and track progress.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience ---------------------------------------------------- -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="container section__grid">
+        <div class="section__label">
+          <h2 class="section__title" id="experience-title">Experience</h2>
+        </div>
+
+        <div>
+          <ol class="timeline">
+            <li>
+              <p class="meta timeline__dates">Jan 2026 — Present</p>
+              <div>
+                <h3 class="timeline__role">Programmer/Analyst</h3>
+                <p class="timeline__org">MEDITECH, Canton, MA (hybrid)</p>
+                <ul class="timeline__points">
+                  <li>Investigate hospital application issues using error reports, call stacks, and debugging tools.</li>
+                  <li>Write customer-specific code changes in MEDITECH’s proprietary <span class="nowrap">M-AT</span> language.</li>
+                  <li>Deliver software fixes through peer review, customer testing, and staged releases.</li>
+                  <li>Coordinate releases in Jira and track cases and customer communication in Salesforce.</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+
+          <div class="more-exp">
+            <h3 class="more-exp__title">Earlier roles</h3>
+            <ul class="more-exp__list">
+              <li>
+                <span class="more-exp__role">Office Manager &amp; Optometric Technician</span>
+                <span class="more-exp__org">Sight Studio LLC</span>
+                <span class="meta more-exp__dates">Apr 2025 — Dec 2025</span>
+              </li>
+              <li>
+                <span class="more-exp__role">Pharmacy Technician Trainee</span>
+                <span class="more-exp__org">Caring Pharmacy</span>
+                <span class="meta more-exp__dates">Oct 2023 — Jun 2025</span>
+              </li>
+              <li>
+                <span class="more-exp__role">Retail Store Associate</span>
+                <span class="more-exp__org">CVS</span>
+                <span class="meta more-exp__dates">Mar 2022 — Dec 2022</span>
+              </li>
+            </ul>
           </div>
-          <div class="facts__row">
-            <dt class="meta">School</dt>
-            <dd>Springfield College, 2024</dd>
-          </div>
-          <div class="facts__row">
-            <dt class="meta">Honors</dt>
-            <dd>3.78 GPA · Magna Cum Laude</dd>
-          </div>
-          <div class="facts__row">
-            <dt class="meta">Focus</dt>
-            <dd>Full-stack development</dd>
-          </div>
-        </dl>
+        </div>
       </div>
     </section>
 
@@ -137,22 +199,19 @@
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="container section__grid">
         <div class="section__label">
-          <span class="section__index">01</span>
           <h2 class="section__title" id="projects-title">Projects</h2>
         </div>
 
         <ol class="project-list">
           <li class="project">
-            <span class="meta project__number">01</span>
             <div>
               <div class="project__header">
                 <h3 class="project__title">Real-time Currency Converter</h3>
                 <span class="tag">C++</span>
+                <span class="tag">libcurl</span>
               </div>
               <p class="project__body">
-                A console currency converter that fetches the latest exchange rates from an online
-                API for accurate conversion. The interface lets users enter currencies and amounts
-                quickly and returns results immediately.
+                A command-line currency converter in C++ that fetches live exchange rates from an online API with libcurl and parses the JSON response to convert between currencies.
               </p>
             </div>
             <a class="arrow-link project__link" href="https://github.com/kevinnngoo/currency-converter" rel="noopener">
@@ -162,15 +221,13 @@
           </li>
 
           <li class="project">
-            <span class="meta project__number">02</span>
             <div>
               <div class="project__header">
                 <h3 class="project__title">Snake</h3>
                 <span class="tag">Python</span>
               </div>
               <p class="project__body">
-                A Snake game built with object-oriented Python, featuring dynamic score tracking
-                and a game pace that adapts as play progresses.
+                A Snake game built with object-oriented Python and Turtle graphics. The snake grows as it eats, wall and tail collisions end the round, and the high score is saved between sessions.
               </p>
             </div>
             <a class="arrow-link project__link" href="https://github.com/kevinnngoo/Python-Snake-Game" rel="noopener">
@@ -180,16 +237,15 @@
           </li>
 
           <li class="project">
-            <span class="meta project__number">03</span>
             <div>
               <div class="project__header">
                 <h3 class="project__title">United States Guessing Game</h3>
                 <span class="tag">Python</span>
                 <span class="tag">Turtle</span>
+                <span class="tag">pandas</span>
               </div>
               <p class="project__body">
-                An interactive U.S. states guessing game using Turtle graphics, with real-time
-                feedback and each correctly guessed state placed on the map.
+                A U.S. states quiz built with Turtle graphics and pandas. Correct guesses are placed on the map, and the states you missed are exported to a CSV for review.
               </p>
             </div>
             <a class="arrow-link project__link" href="https://github.com/kevinnngoo/python-us-states-game" rel="noopener">
@@ -201,48 +257,10 @@
       </div>
     </section>
 
-    <!-- Experience ---------------------------------------------------- -->
-    <section class="section" id="experience" aria-labelledby="experience-title">
-      <div class="container section__grid">
-        <div class="section__label">
-          <span class="section__index">02</span>
-          <h2 class="section__title" id="experience-title">Experience</h2>
-        </div>
-
-        <ol class="timeline">
-          <li>
-            <p class="meta timeline__dates">Oct 2023 — Present</p>
-            <div>
-              <h3 class="timeline__role">Pharmacy Technician Trainee</h3>
-              <p class="timeline__org">Caring Pharmacy</p>
-              <ul class="timeline__points">
-                <li>Worked directly with pharmacists to dispense medications accurately and promptly, following strict safety procedures.</li>
-                <li>Answered client questions and provided assistance in a professional, friendly manner.</li>
-                <li>Kept inventory organized so medications were restocked on time and the workflow ran smoothly.</li>
-              </ul>
-            </div>
-          </li>
-          <li>
-            <p class="meta timeline__dates">Mar 2022 — Dec 2022</p>
-            <div>
-              <h3 class="timeline__role">Retail Store Associate</h3>
-              <p class="timeline__org">CVS</p>
-              <ul class="timeline__points">
-                <li>Operated a POS system while keeping the sales floor organized and well presented.</li>
-                <li>Worked with the team to run store promotions and maintain inventory levels.</li>
-                <li>Promoted the store membership program, contributing to a significant increase in sign-ups.</li>
-              </ul>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
     <!-- Education ----------------------------------------------------- -->
     <section class="section" id="education" aria-labelledby="education-title">
       <div class="container section__grid">
         <div class="section__label">
-          <span class="section__index">03</span>
           <h2 class="section__title" id="education-title">Education</h2>
         </div>
 
@@ -267,7 +285,6 @@
     <section class="section" id="skills" aria-labelledby="skills-title">
       <div class="container section__grid">
         <div class="section__label">
-          <span class="section__index">04</span>
           <h2 class="section__title" id="skills-title">Skills</h2>
         </div>
 
@@ -282,6 +299,7 @@
                 <li class="tag">C++</li>
                 <li class="tag">SQL</li>
                 <li class="tag">Visual Basic</li>
+                <li class="tag">M-AT</li>
               </ul>
             </dd>
           </div>
@@ -303,14 +321,16 @@
                 <li class="tag">Unix/Linux</li>
                 <li class="tag">macOS</li>
                 <li class="tag">Windows</li>
+                <li class="tag">Jira</li>
+                <li class="tag">Salesforce</li>
               </ul>
             </dd>
           </div>
           <div class="skills__group">
             <dt>Coursework</dt>
             <dd class="skills__prose">
-              Data Structures (C++) · Python Programming · Database Development and Management ·
-              Fundamentals of Operating Systems · Object-Oriented Programming with Java ·
+              Data Structures (C++), Python Programming, Database Development and Management,
+              Fundamentals of Operating Systems, Object-Oriented Programming with Java,
               Computer Systems Seminar
             </dd>
           </div>
@@ -322,13 +342,12 @@
     <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="container section__grid">
         <div class="section__label">
-          <span class="section__index">05</span>
           <h2 class="section__title" id="contact-title">Contact</h2>
         </div>
 
-        <div>
+        <div class="contact">
           <p class="contact__lead">
-            I’m looking for software engineering opportunities. The best way to reach me is by email.
+            Questions about my work or projects are welcome. The best way to reach me is by email.
           </p>
           <a class="contact__email" href="mailto:kevinngo2002@gmail.com">kevinngo2002@gmail.com</a>
           <div class="contact__links">
@@ -349,7 +368,7 @@
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <p class="meta">© <span data-year>2026</span> Kevin Ngo</p>
-      <p class="meta">Built with HTML &amp; CSS</p>
+      <a class="meta footer__top" href="#top">Back to top</a>
     </div>
   </footer>
 </body>
