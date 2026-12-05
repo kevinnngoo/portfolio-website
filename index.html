@@ -21,6 +21,7 @@
   <link rel="preload" href="assets/kevin-ngo.webp" as="image" type="image/webp">
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js")</script>
   <script src="script.js" defer></script>
 
   <script type="application/ld+json">
@@ -66,7 +67,11 @@
         <span class="monogram" aria-hidden="true">KN</span>
         <span class="site-nav__brand-name">Kevin Ngo</span>
       </a>
-      <ul class="site-nav__links">
+      <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-links">
+        Menu
+        <svg class="site-nav__toggle-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5.5h12M2 10.5h12" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+      </button>
+      <ul class="site-nav__links" id="site-nav-links">
         <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#education">Education</a></li>

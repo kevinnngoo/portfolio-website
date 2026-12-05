@@ -24,3 +24,26 @@ if ("IntersectionObserver" in window && links.size) {
     if (section) observer.observe(section);
   });
 }
+
+// Mobile menu: toggle, close on link choice, Escape, or tap outside.
+const nav = document.querySelector(".site-nav");
+const toggle = document.querySelector(".site-nav__toggle");
+if (nav && toggle) {
+  const setOpen = (open) => {
+    nav.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  };
+  toggle.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
+  nav.querySelectorAll(".site-nav__links a").forEach((a) =>
+    a.addEventListener("click", () => setOpen(false))
+  );
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("is-open")) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("click", (e) => {
+    if (!nav.contains(e.target)) setOpen(false);
+  });
+}
