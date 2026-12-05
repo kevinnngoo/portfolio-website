@@ -878,3 +878,55 @@ svg {
     font-size: 0.75rem;
   }
 }
+
+/* Hero intro: two short paragraphs */
+.hero__lede > p + p {
+  margin-top: var(--space-4);
+}
+
+/* Additional (earlier) experience: compact rows */
+.more-exp {
+  margin-top: var(--space-7);
+  padding-top: var(--space-5);
+  border-top: var(--border);
+}
+
+.more-exp__title {
+  font-weight: 400;
+}
+
+.more-exp__list {
+  margin-top: var(--space-3);
+}
+
+.more-exp__list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--space-5);
+  align-items: baseline;
+  padding-block: var(--space-3);
+  border-bottom: var(--border);
+  font-size: var(--text-sm);
+}
+
+.more-exp__role {
+  font-weight: 500;
+}
+
+.more-exp__org {
+  color: var(--color-text-secondary);
+}
+
+.more-exp__dates {
+  white-space: nowrap;
+}
+
+@media (max-width: 40rem) {
+  .more-exp__list li {
+    grid-template-columns: 1fr;
+  }
+
+  .more-exp__dates {
+    order: -1;
+  }
+}
