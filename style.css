@@ -153,6 +153,10 @@ svg {
   flex-shrink: 0;
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -204,6 +208,8 @@ svg {
 
 .section {
   padding-block: var(--section-gap) 0;
+  /* Jumps skip the spacing above the divider, so the heading lands just under the header */
+  scroll-margin-top: calc(var(--section-gap) * -1 + var(--space-3));
 }
 
 /* Editorial two-column: label rail + content */
@@ -1042,7 +1048,8 @@ svg {
 
   .process__steps li,
   .process__steps li + li,
-  .process__steps li:nth-child(3) {
+  .process__steps li:nth-child(3),
+  .process__steps li:nth-child(n + 3) {
     padding: 0 0 var(--space-5) var(--space-5);
     border: 0;
   }
